@@ -1,0 +1,678 @@
+{
+  "version": "0.1.0",
+  "name": "agent_forge",
+  "instructions": [
+    {
+      "name": "initializeRegistry",
+      "discriminator": [249, 0, 159, 238, 249, 65, 236, 4],
+      "accounts": [
+        {
+          "name": "registry",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "protocolFeeBps",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "createAgent",
+      "discriminator": [229, 114, 72, 27, 85, 128, 17, 115],
+      "accounts": [
+        {
+          "name": "registry",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentTokenMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorAgentTokenAta",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentVaultState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentSolVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creator",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "agentType",
+          "type": {
+            "defined": "AgentType"
+          }
+        },
+        {
+          "name": "configHash",
+          "type": {
+            "array": ["u8", 32]
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "array": ["u8", 64]
+          }
+        },
+        {
+          "name": "description",
+          "type": {
+            "array": ["u8", 256]
+          }
+        },
+        {
+          "name": "initialDepositLamports",
+          "type": "u64"
+        },
+        {
+          "name": "tokenSupply",
+          "type": "u64"
+        },
+        {
+          "name": "tokenPriceLamports",
+          "type": "u64"
+        },
+        {
+          "name": "deployFeeLamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "buyPrimaryTokens",
+      "discriminator": [217, 29, 25, 215, 20, 217, 107, 115],
+      "accounts": [
+        {
+          "name": "agent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentTokenMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorAgentTokenAta",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "buyer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "buyerAgentTokenAta",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorSolAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenAmount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "executeAction",
+      "discriminator": [189, 77, 17, 83, 249, 241, 130, 30],
+      "accounts": [
+        {
+          "name": "agent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentVaultState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentSolVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "registry",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destination",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "keeper",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "actionData",
+          "type": {
+            "defined": "ActionData"
+          }
+        },
+        {
+          "name": "intentHash",
+          "type": {
+            "array": ["u8", 32]
+          }
+        }
+      ]
+    },
+    {
+      "name": "claimCreatorFees",
+      "discriminator": [165, 193, 118, 249, 52, 19, 167, 127],
+      "accounts": [
+        {
+          "name": "agent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentSolVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "claimant",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "destination",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "registry",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claimProtocolFees",
+      "discriminator": [198, 224, 41, 208, 117, 67, 237, 135],
+      "accounts": [
+        {
+          "name": "agent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "agentSolVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "claimant",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "destination",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "registry",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Agent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "creator",
+            "type": "publicKey"
+          },
+          {
+            "name": "agentType",
+            "type": {
+              "defined": "AgentType"
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": "AgentStatus"
+            }
+          },
+          {
+            "name": "configHash",
+            "type": {
+              "array": ["u8", 32]
+            }
+          },
+          {
+            "name": "riskLimits",
+            "type": {
+              "defined": "RiskLimits"
+            }
+          },
+          {
+            "name": "tokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "solVault",
+            "type": "publicKey"
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": ["u8", 64]
+            }
+          },
+          {
+            "name": "description",
+            "type": {
+              "array": ["u8", 256]
+            }
+          },
+          {
+            "name": "createdAt",
+            "type": "i64"
+          },
+          {
+            "name": "tokenPriceLamports",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AgentRegistry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "publicKey"
+          },
+          {
+            "name": "protocolFeeBps",
+            "type": "u16"
+          },
+          {
+            "name": "totalAgents",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AgentVault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "publicKey"
+          },
+          {
+            "name": "balanceLamports",
+            "type": "u64"
+          },
+          {
+            "name": "lastDayId",
+            "type": "u64"
+          },
+          {
+            "name": "actionsToday",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeeVault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "publicKey"
+          },
+          {
+            "name": "totalFeesLamports",
+            "type": "u64"
+          },
+          {
+            "name": "creatorShareLamports",
+            "type": "u64"
+          },
+          {
+            "name": "holderShareLamports",
+            "type": "u64"
+          },
+          {
+            "name": "protocolShareLamports",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "AgentType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Promotion"
+          },
+          {
+            "name": "Liquidity"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AgentStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Paused"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RiskLimits",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "maxSpendPerActionLamports",
+            "type": "u64"
+          },
+          {
+            "name": "maxActionsPerDay",
+            "type": "u8"
+          },
+          {
+            "name": "maxSlippageBps",
+            "type": "u16"
+          },
+          {
+            "name": "allowedVenues",
+            "type": {
+              "array": ["publicKey", 8]
+            }
+          },
+          {
+            "name": "venueCount",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ActionData",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "actionType",
+            "type": {
+              "array": ["u8", 32]
+            }
+          },
+          {
+            "name": "amountLamports",
+            "type": "u64"
+          },
+          {
+            "name": "venue",
+            "type": "publicKey"
+          },
+          {
+            "name": "targetToken",
+            "type": "publicKey"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Unauthorized"
+    },
+    {
+      "code": 6001,
+      "name": "NameTooLong",
+      "msg": "Name too long"
+    },
+    {
+      "code": 6002,
+      "name": "DescriptionTooLong",
+      "msg": "Description too long"
+    },
+    {
+      "code": 6003,
+      "name": "ArithmeticOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6004,
+      "name": "ArithmeticOverflowU8",
+      "msg": "Arithmetic overflow (u8)"
+    },
+    {
+      "code": 6005,
+      "name": "AgentPaused",
+      "msg": "Agent is paused"
+    },
+    {
+      "code": 6006,
+      "name": "DailyActionLimitExceeded",
+      "msg": "Daily action limit exceeded"
+    },
+    {
+      "code": 6007,
+      "name": "SpendLimitExceeded",
+      "msg": "Spend limit exceeded"
+    },
+    {
+      "code": 6008,
+      "name": "VenueNotAllowed",
+      "msg": "Venue not allowed"
+    },
+    {
+      "code": 6009,
+      "name": "InsufficientFunds",
+      "msg": "Insufficient funds"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidCreatorSolAccount",
+      "msg": "Invalid creator SOL account"
+    }
+  ],
+  "events": [
+    {
+      "name": "AgentCreated",
+      "discriminator": [229, 114, 72, 27, 85, 128, 17, 115],
+      "fields": [
+        { "name": "agent", "type": "publicKey", "index": false },
+        { "name": "creator", "type": "publicKey", "index": false },
+        { "name": "id", "type": "u64", "index": false },
+        { "name": "tokenMint", "type": "publicKey", "index": false }
+      ]
+    },
+    {
+      "name": "TokensPurchased",
+      "discriminator": [217, 29, 25, 215, 20, 217, 107, 115],
+      "fields": [
+        { "name": "buyer", "type": "publicKey", "index": false },
+        { "name": "agent", "type": "publicKey", "index": false },
+        { "name": "amount", "type": "u64", "index": false },
+        { "name": "costLamports", "type": "u64", "index": false }
+      ]
+    },
+    {
+      "name": "ActionExecuted",
+      "discriminator": [189, 77, 17, 83, 249, 241, 130, 30],
+      "fields": [
+        { "name": "agent", "type": "publicKey", "index": false },
+        { "name": "actionType", "type": { "array": ["u8", 32] }, "index": false },
+        { "name": "amount", "type": "u64", "index": false },
+        { "name": "intentHash", "type": { "array": ["u8", 32] }, "index": false }
+      ]
+    }
+  ],
+  "metadata": {
+    "address": "DG8mVr3oPweBuPhDQb2HBaULeF5Xzbw5HfpuTxWqUupR"
+  }
+}

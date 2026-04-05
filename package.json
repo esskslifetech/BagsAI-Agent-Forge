@@ -1,0 +1,23 @@
+{
+  "name": "agent-forge",
+  "version": "1.0.0",
+  "author": "Kanishk Soni <esskslifetech@gmail.com>",
+  "repository": "https://github.com/esskslifetech/BagsAI-Agent-Forge",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build": "npm run build:program && npm run build:sdk",
+    "build:program": "anchor build",
+    "test:program": "anchor test",
+    "deploy:devnet": "anchor deploy --provider.cluster devnet",
+    "build:sdk": "cd packages/sdk && npm run build",
+    "dev:web": "cd apps/web && npm run dev",
+    "build:web": "cd apps/web && npm run build",
+    "dev:keeper": "cd services/keeper && npm run dev",
+    "build:keeper": "cd services/keeper && npm run build"
+  }
+}

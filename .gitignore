@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+out/
+.env
+.env.*
+*.log
+.DS_Store
+coverage/
+anchor/target/
+programs/**/target/
+programs/**/.anchor/
+**/.idea/
+**/.vscode/
